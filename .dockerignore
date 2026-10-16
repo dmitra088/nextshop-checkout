@@ -1,0 +1,19 @@
+# Keep secrets, local state and build output out of the build context. The image builds from source with `npm ci`.
+.env
+.env.*
+!.env.example
+node_modules
+.next
+out
+coverage
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.git
+.github
+**/*.test.ts
+**/*.test.tsx
+vitest.config.mts
+README.md
+Dockerfile
+.dockerignore
