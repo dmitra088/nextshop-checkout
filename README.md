@@ -6,6 +6,30 @@ group and `components/checkout/*`, then aligned with the v2 design (`design/Ecom
 nextshop-infra). Shared chrome, the mock catalog, the cookie-backed demo stores and the auth helpers come from
 [`@dmitra088/nextshop-web-kit`](https://github.com/dmitra088/nextshop-web-kit).
 
+## Install
+
+`@dmitra088/nextshop-web-kit` comes from GitHub Packages, which needs a token even for your own private packages.
+`.npmrc` reads it from `NODE_AUTH_TOKEN`, and the GitHub CLI's token works (it has `read:packages`):
+
+```powershell
+# PowerShell (the variable lasts for this terminal only)
+$env:NODE_AUTH_TOKEN = gh auth token
+npm ci
+```
+
+```sh
+# Git Bash, macOS, Linux
+NODE_AUTH_TOKEN=$(gh auth token) npm ci
+```
+
+Without it npm stops with `E401 Unauthorized … nextshop-web-kit`. If a failed install leaves a half-written
+`node_modules` that Windows won't let npm remove (`EPERM`), close editors using the folder, delete `node_modules` and
+run the install again.
+
+On its own this repo runs only the checkout zone, at http://localhost:3101. To run the whole site, clone
+[nextshop-infra](https://github.com/dmitra088/nextshop-infra), the workspace root: `npm run clone` there fetches every
+repo into place, then `npm install` (with the same token) and `npm run dev` serve it at http://localhost:3000.
+
 ## Routes
 
 | Path | What | Access |
@@ -72,8 +96,6 @@ npm run build -w zones/checkout       # next build (standalone)
 
 Health: http://localhost:3101/checkout-static/healthz → `{"ok":true,"service":"checkout","sha":"dev"}`.
 
-In a standalone clone, `npm ci` needs `NODE_AUTH_TOKEN` with `read:packages` (`gh auth token`) for
-`@dmitra088/nextshop-web-kit`, through `.npmrc`.
 
 ## Docker and deploy
 
