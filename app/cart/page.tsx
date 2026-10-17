@@ -101,7 +101,7 @@ export default async function CartPage() {
               {/* /checkout resumes at the first incomplete step. Signed out, the button goes straight to sign-in (a
                   full page load into the storefront zone), which brings the shopper back to /checkout. */}
               <ZoneLink href={session ? "/checkout" : loginHref("/checkout")} className="btn btn-primary w-full">
-                Checkoutt
+                Checkout
               </ZoneLink>
               {!session && (
                 <p className="text-subtle text-center text-[12.5px]">
