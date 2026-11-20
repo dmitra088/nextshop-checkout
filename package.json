@@ -17,7 +17,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@dmitra088/nextshop-web-kit": "0.1.0",
+    "@dmitra088/nextshop-web-kit": "0.2.0",
     "better-auth": "1.7.10",
     "next": "16.4.6",
     "react": "19.3.1",
