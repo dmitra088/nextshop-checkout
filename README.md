@@ -1,5 +1,12 @@
 # nextshop-checkout
 
+[![CI](https://github.com/dmitra088/nextshop-checkout/actions/workflows/ci.yml/badge.svg)](https://github.com/dmitra088/nextshop-checkout/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> Part of **[NextShop](https://github.com/dmitra088/nextshop-infra)**: Next.js 16 multi-zone microfrontends with Express 5 + PostgreSQL
+> services. [Live demo](https://140-245-254-0.sslip.io) · [Architecture](https://github.com/dmitra088/nextshop-infra/blob/main/docs/architecture.md) ·
+> [All ten repos](https://github.com/dmitra088/nextshop-infra#repos)
+
 The **checkout zone** of NextShop: a Next.js 16 app (one of four Multi-Zones behind one origin) that serves the cart,
 the three checkout steps and the order confirmation. It's ported from the original monolith's `app/(checkout)` route
 group and `components/checkout/*`, then aligned with the v2 design (`design/Ecommerce Prototype v2.dc.html` in
@@ -132,3 +139,7 @@ lib/
 instrumentation.ts          validates the env when the server starts
 proxy.ts                    zone proxy + matcher
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Debjoy Mitra

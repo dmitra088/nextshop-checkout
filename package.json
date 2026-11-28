@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "NextShop checkout zone (Next.js multi-zones).",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dmitra088/nextshop-checkout.git"
