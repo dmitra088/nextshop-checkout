@@ -6,8 +6,6 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
-    # @dmitra088/* resolves through .npmrc to GitHub Packages. Dependabot can read it once this repository has Read
-    # access to the package (package settings > Manage Actions access).
     groups:
       # better-auth (a peer of web-kit) is pinned to the same version everywhere, with its `auth` CLI.
       better-auth:
@@ -17,8 +15,6 @@ updates:
         patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
       tailwind:
         patterns: ["tailwindcss", "@tailwindcss/*"]
-      nextshop-kits:
-        patterns: ["@dmitra088/*"]
       runtime:
         dependency-type: production
       tooling:
@@ -32,6 +28,9 @@ updates:
       # eslint-config-next 16 targets ESLint 9.
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
+      # The kits move with nextshop-infra's scripts/bump-kit.mjs after a release. Dependabot can't authenticate to
+      # GitHub Packages, and every run that looked them up failed (private_source_authentication_failure).
+      - dependency-name: "@dmitra088/*"
 
   - package-ecosystem: github-actions
     directory: /
