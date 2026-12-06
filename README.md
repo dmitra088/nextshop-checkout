@@ -82,7 +82,7 @@ Server-side only, read at runtime (never `NEXT_PUBLIC_*`), validated with zod at
 
 | Variable | Local | Production |
 |---|---|---|
-| `PUBLIC_URL` | `http://localhost:3000` | `https://dXXXX.cloudfront.net` |
+| `PUBLIC_URL` | `http://localhost:3000` | `https://140-245-254-0.sslip.io` (the VM; `https://dXXXX.cloudfront.net` on AWS) |
 | `AUTH_INTERNAL_URL` | `http://localhost:4000` | `http://auth-service:4000` |
 | `GIT_SHA` | `dev` | the commit (Docker build arg) |
 
@@ -116,8 +116,9 @@ The image is multi-stage on `node:24-alpine`, runs the standalone `server.js` as
 
 - `.github/workflows/ci.yml`: lint, typecheck, test and build on pull requests.
 - `.github/workflows/deploy.yml`: on push to `main`, when the repository variable `DEPLOY_ENABLED` is `true`, calls
-  nextshop-infra's `deploy-app.yml` (app `checkout`, health path `/checkout-static/healthz`). That workflow builds the
-  arm64 image, pushes it to ECR, rolls it out on the host and asserts the deployed SHA through CloudFront.
+  nextshop-infra's `deploy-app.yml` (app `checkout`, health path `/checkout-static/healthz`). Today that workflow
+  deploys to the Oracle VM: it builds a linux/amd64 image, streams it over SSH and asserts the deployed SHA at the VM's
+  public URL. On AWS it builds arm64, pushes to ECR, rolls out with SSM and asserts the SHA through CloudFront.
 - `.github/dependabot.yml`: monthly grouped updates for npm and GitHub Actions.
 
 ## Layout

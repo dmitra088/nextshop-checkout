@@ -16,7 +16,7 @@ const unsetIfBlank = (value: unknown) => (typeof value === "string" && value.tri
 const httpUrl = z.url({ protocol: /^https?$/, hostname: z.regexes.hostname });
 
 const envSchema = z.object({
-  /** The gateway origin the browser sees: Caddy on :3000 locally, the CloudFront domain in production. */
+  /** The gateway origin the browser sees: Caddy on :3000 locally, the site's public URL in production. */
   PUBLIC_URL: z.preprocess(unsetIfBlank, httpUrl.default(LOCAL_DEFAULTS.PUBLIC_URL)),
   /** auth-service on the internal network: http://auth-service:4000 in production. */
   AUTH_INTERNAL_URL: z.preprocess(unsetIfBlank, httpUrl.default(LOCAL_DEFAULTS.AUTH_INTERNAL_URL)),

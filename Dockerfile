@@ -2,8 +2,8 @@
 
 # NextShop checkout zone: /cart, /checkout/*, /order/* and its assets under /checkout-static.
 # Build: docker build --secret id=npm_token,env=NODE_AUTH_TOKEN --build-arg GIT_SHA=$(git rev-parse HEAD) .
-# The npm token (read:packages, for @dmitra088/nextshop-web-kit) is a BuildKit secret, never a build arg. CI builds the
-# image for linux/arm64 (the t4g host) in nextshop-infra's deploy-app.yml.
+# The npm token (read:packages, for @dmitra088/nextshop-web-kit) is a BuildKit secret, never a build arg. The deploy
+# workflow (nextshop-infra's deploy-app.yml) builds it for the target: linux/amd64 on the Oracle VM, arm64 on AWS.
 
 FROM node:24-alpine AS deps
 WORKDIR /app
