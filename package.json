@@ -19,7 +19,7 @@
   "dependencies": {
     "@dmitra088/nextshop-web-kit": "0.2.0",
     "better-auth": "1.7.28",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
@@ -28,10 +28,10 @@
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.19.4",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
